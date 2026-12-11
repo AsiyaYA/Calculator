@@ -18,7 +18,7 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: 4a1833cbe07183e04b583e26f20c1f5c36df9604
 
-- Reused lab files, tests and examples: [identify and acknowledge]
+- Reused lab files, tests and examples: calculator.py, test_calculator.py, requirements-dev.txt
 - Feature branch and PR: Name - Coursework [, URL and saved PR file in evidence/]
 - Self-review: [what you checked in the diff and the outcome]
  
@@ -27,13 +27,14 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: R number - R5, R7; test file/function - test_batch_calculator.py/test_process_calculation
+- Expected result and actual failure: Expected - A result of OK, 11(showing correct addition) and ""; Actual faliure - NotImplementedError
+- Before/fix commits: Before - 5399f5c4c99ceca6789ee0d18bef6556409ec74d; After - 
+- Failing/passing local runs: Failing: command - python3, -m pytest -v; outcome - 1 failed test, 6 passed tests; local log - evidence/local-before.txt
+                              Passing: command - python3, -m pytest -v; outcome - 7 passed tests; local log - evidence/local-after.txt
+- Failing/passing CI runs: https://github.com/AsiyaYA/Calculator/actions/runs/48806394059/job/150057801929
+- CI diagnosis: event - push; runner - ubuntu-latest; job - tests; failed step - Run the tests; useful log message - NotImplementedError
+- Cause and implementation fix: cause - the function process_calculation was not implemented; fix - implement the function for all given operators with required error messages to help debug if there is an error
 
 ## 3. Repeatable checks and local hook
 
@@ -48,10 +49,11 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs: Normal run command - python3 batch_runner.py data/normal.csv results.csv; Outcome - 6 passed calculations no errors; Output - evidence/native-normal.csv; Log - evidence/native-normal.log
+                            Mixed run command - python3 batch_runner.py data/mixed.csv mixed-results.csv; Outcome - 4 passed calculation, 4 expected errors; Output - evidence/native-mixed.csv; Log - evidence/native-mixed.log
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
+- Mixed-run interpretation: the 2nd calculation failed becuase of division by 0, the 4th calculation failed becuase power is not a listed operator, the 5th calculation failed because hello is not a valid number, the 8th calculation failed because the first input (a_text) was empty
 - Python version and Docker environment: [what you used]
 
 ## 5. Container checks in CI during development

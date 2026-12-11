@@ -8,6 +8,7 @@ from calculator import add, subtract, multiply, divide
 
 
 def process_calculation(operation, a_text, b_text):
+    
     """Return (status, result, error_code) for one calculation.
 
     Inputs are strings. Trim whitespace and use the four imported lab functions.
@@ -18,4 +19,34 @@ def process_calculation(operation, a_text, b_text):
     Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
     See the brief for the full contract. You may add small helper functions.
     """
-    raise NotImplementedError("Complete process_calculation for the coursework")
+    
+
+    operation = operation.strip()
+    if operation not in ("add", "subtract", "multiply", "divide"):
+        return ("ERROR", "", "UNKNOWN_OPERATION")
+    
+    try:
+        a_text = float(a_text.strip())
+    except ValueError:
+        return ("ERROR", "", "INVALID_NUMBER")
+    
+    try:
+        b_text = float(b_text.strip())
+    except ValueError:
+        return ("ERROR", "", "INVALID_NUMBER")
+ 
+    if operation == "divide" and b_text == 0:
+        return ("ERROR", "", "DIVISION_BY_ZERO")
+
+    if operation == "add":
+        result = add(a_text, b_text)
+        return ("OK", result, "")
+    elif operation == "subtract":
+        result = subtract(a_text, b_text)
+        return ("OK", result, "")
+    elif operation == "multiply":
+        result = multiply(a_text, b_text)
+        return ("OK", result, "")
+    elif operation == "divide":
+        result = divide(a_text, b_text)
+        return ("OK", result, "")
